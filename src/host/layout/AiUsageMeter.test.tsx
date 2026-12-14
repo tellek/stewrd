@@ -39,10 +39,9 @@ describe("AiUsageMeter", () => {
     invoke.mockResolvedValue([
       { label: "5h", pctUsed: 20 },
       { label: "7d", pctUsed: 37 },
-      { label: "Fable", pctUsed: 59 },
     ]);
     render(<AiUsageMeter />);
-    await waitFor(() => expect(screen.getByText("Fable 59%:")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("7d 37%:")).toBeTruthy());
     expect(screen.getByText("5h 20%:")).toBeTruthy();
     expect(screen.getByText("7d 37%:")).toBeTruthy();
   });

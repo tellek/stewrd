@@ -72,7 +72,7 @@ fn window_row(label: &str, v: &Value) -> Option<UsageRow> {
     Some(UsageRow { label: label.to_string(), pct_used: pct, resets_at })
 }
 
-/// 5h and 7d windows plus the Fable per-model weekly window when present.
+/// 5h and 7d windows.
 /// Null windows/fields drop that row rather than failing the whole parse.
 fn parse_usage(v: &Value) -> Vec<UsageRow> {
     let mut rows = Vec::new();
@@ -81,19 +81,6 @@ fn parse_usage(v: &Value) -> Vec<UsageRow> {
             rows.push(row);
         }
     }
-    let fable = v.as_object().and_then(|o| {
-        o.iter()
-            .find(|(k, _)| k.to_lowercase().contains("fable"))
-            .and_then(|(_, w)| window_row("Fable", w))
-    });
-    let fable = fable.or_else(|| {
-        v.get("limits")?
-            .as_array()?
-            .iter()
-            .find(|item| item.to_string().to_lowercase().contains("fable"))
-            .and_then(|item| window_row("Fable", item))
-    });
-    rows.extend(fable);
     rows
 }
 
@@ -190,14 +177,14 @@ mod tests {
     use serde_json::json;
 
     #[test]
-    fn parses_windows_and_fable() {
+    fn parses_windows() {
         let v = json!({
             "five_hour": {"utilization": 30.0, "resets_at": "2026-01-20T13:00:00+00:00"},
             "seven_day": {"utilization": 63.5, "resets_at": null},
-            "seven_day_fable": {"utilization": 41.0, "resets_at": "2026-01-22T04:00:00+00:00"}
+            "seven_day_fable": {"utilization": 41.0}
         });
         let rows = parse_usage(&v);
-        assert_eq!(rows.iter().map(|r| r.label.as_str()).collect::<Vec<_>>(), ["5h", "7d", "Fable"]);
+        assert_eq!(rows.iter().map(|r| r.label.as_str()).collect::<Vec<_>>(), ["5h", "7d"]);
         assert_eq!(rows[1].pct_used, 63.5);
         assert_eq!(rows[1].resets_at, None);
     }
@@ -208,21 +195,9 @@ mod tests {
             "five_hour": null,
             "seven_day": {"utilization": null, "resets_at": null},
             "seven_day_opus": null,
-            "seven_day_fable": {"utilization": 12.0}
+            "extra": {"utilization": 12.0}
         });
-        let rows = parse_usage(&v);
-        assert_eq!(rows.len(), 1);
-        assert_eq!(rows[0].label, "Fable");
-    }
-
-    #[test]
-    fn finds_fable_in_limits_list() {
-        let v = json!({
-            "five_hour": {"utilization": 1.0},
-            "limits": [{"name": "Opus weekly", "utilization": 5.0}, {"name": "Fable weekly", "utilization": 9.0}]
-        });
-        let rows = parse_usage(&v);
-        assert_eq!(rows.last().unwrap().pct_used, 9.0);
+        assert!(parse_usage(&v).is_empty());
     }
 
     #[test]

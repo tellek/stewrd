@@ -314,7 +314,7 @@ function UsageMeterSettings() {
     <div style={{ marginTop: 16 }}>
       <h3 style={{ fontSize: 13, color: palette.text }}>Usage Meter</h3>
       <p style={{ fontSize: 12, color: palette.textMuted, marginTop: -4 }}>
-        Show used AI quota above Settings in the sidebar. Claude CLI reads its 5-hour, 7-day and Fable windows
+        Show used AI quota above Settings in the sidebar. Claude CLI reads its 5-hour and 7-day windows
         from your Claude Code sign-in (Windows and Linux, read-only). Other providers need a usage file.
       </p>
       <button

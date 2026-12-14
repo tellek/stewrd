@@ -55,7 +55,7 @@ const SECTIONS: { title: string; items: string[] }[] = [
     title: "AI Usage Meter",
     items: [
       "Settings > AI > Usage Meter shows used AI quota just above Settings in the sidebar, as a bar with the percent used. It is hidden when the sidebar is collapsed.",
-      "With Claude CLI selected it stacks your 5-hour, 7-day, and Fable windows, read from your Claude Code sign-in (Windows and Linux). If the token has expired, run claude once and it recovers on its own.",
+      "With Claude CLI selected it stacks your 5-hour and 7-day windows, read from your Claude Code sign-in (Windows and Linux). If the token has expired, run claude once and it recovers on its own.",
       "For any provider, set a Usage File: an absolute path to a JSON file your own script keeps updated, like { \"limit\": 1000, \"current\": 370 }. Give a 'limits' list (for example Soft and Hard) to stack one bar per limit against the same 'current'. It overrides the built-in source and is re-read every 30 seconds. A * after the percent means the file could not be read and the last good value is shown.",
     ],
   },

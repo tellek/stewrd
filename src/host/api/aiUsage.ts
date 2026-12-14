@@ -63,7 +63,7 @@ export function nextWeeklyReset(now: Date): Date {
 /** Fills the weekly rows' missing reset with the Thursday-10pm default. */
 export function withResetFallback(rows: UsageRow[], now: Date = new Date()): UsageRow[] {
   return rows.map((r) =>
-    !r.resetsAt && (r.label === "7d" || r.label === "Fable")
+    !r.resetsAt && r.label === "7d"
       ? { ...r, resetsAt: nextWeeklyReset(now).toISOString() }
       : r,
   );
