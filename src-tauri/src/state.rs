@@ -40,4 +40,7 @@ pub struct AppState {
     /// client-generated uuid, not an OS pid, so this never collides with
     /// child_kill_senders/child_pids above which track real child processes.
     pub ai_cancel_senders: Mutex<HashMap<String, Sender<()>>>,
+    /// Throttle + last-good rows for the sidebar AI usage meter (see
+    /// commands/ai_usage.rs).
+    pub ai_usage_cache: Mutex<crate::commands::ai_usage::UsageCache>,
 }

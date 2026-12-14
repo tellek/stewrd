@@ -159,6 +159,8 @@ interface AppState {
   aiProvider: AiProvider;
   aiModels: Record<string, string>;
   aiTiers: AiTierOverrides;
+  aiUsageMeterEnabled: boolean;
+  aiUsageFilePath: string;
   hostSettingsLoaded: boolean;
   /** Derived from paletteId/customPalettes - recomputed explicitly by every
    * action that touches either, since zustand's default setState merge
@@ -258,6 +260,8 @@ interface AppState {
   hidePalette(id: string): void;
   setTaskbarBadgeThreshold(threshold: TaskbarBadgeThreshold): void;
   setAiProvider(provider: AiProvider): void;
+  setAiUsageMeterEnabled(enabled: boolean): void;
+  setAiUsageFilePath(path: string): void;
   setAiModel(providerId: string, model: string): void;
   /** Sets one field of a provider's Low/Medium/High tier; "" resets it to the built-in default. */
   setAiTier(providerId: string, effort: AiEffort, field: keyof AiTier, value: string): void;
@@ -302,6 +306,8 @@ export const useAppStore = create<AppState>((set, get) => ({
   hiddenPaletteIds: [],
   taskbarBadgeThreshold: "warning",
   aiProvider: DEFAULT_AI_PROVIDER,
+  aiUsageMeterEnabled: false,
+  aiUsageFilePath: "",
   aiModels: {},
   aiTiers: {},
   hostSettingsLoaded: false,
@@ -508,6 +514,8 @@ export const useAppStore = create<AppState>((set, get) => ({
       const aiProvider = loaded.aiProvider === undefined ? state.aiProvider : normalizeAiProvider(loaded.aiProvider);
       const aiModels = loaded.aiModels ?? state.aiModels;
       const aiTiers = loaded.aiTiers ?? state.aiTiers;
+      const aiUsageMeterEnabled = loaded.aiUsageMeterEnabled ?? state.aiUsageMeterEnabled;
+      const aiUsageFilePath = loaded.aiUsageFilePath ?? state.aiUsageFilePath;
       const pluginsWithSidebarItems = loaded.pluginsWithSidebarItems ?? state.pluginsWithSidebarItems;
       const sidebarSubItemsExpanded = loaded.sidebarSubItemsExpanded ?? state.sidebarSubItemsExpanded;
       const categoriesExpanded = loaded.categoriesExpanded ?? state.categoriesExpanded;
@@ -525,6 +533,8 @@ export const useAppStore = create<AppState>((set, get) => ({
         aiProvider,
         aiModels,
         aiTiers,
+        aiUsageMeterEnabled,
+        aiUsageFilePath,
         pluginsWithSidebarItems,
         layouts,
         pluginZoom,
@@ -646,6 +656,16 @@ export const useAppStore = create<AppState>((set, get) => ({
   setAiProvider: (provider) => {
     set({ aiProvider: provider });
     saveHostSettings({ aiProvider: provider });
+  },
+
+  setAiUsageMeterEnabled: (enabled) => {
+    set({ aiUsageMeterEnabled: enabled });
+    saveHostSettings({ aiUsageMeterEnabled: enabled });
+  },
+
+  setAiUsageFilePath: (path) => {
+    set({ aiUsageFilePath: path });
+    saveHostSettings({ aiUsageFilePath: path });
   },
 
   setAiModel: (providerId, model) => {

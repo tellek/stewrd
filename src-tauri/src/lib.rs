@@ -133,6 +133,8 @@ pub fn run() {
             commands::ai_anthropic::ai_cancel_anthropic,
             commands::logged::ai_run_openai_compat_logged,
             commands::ai_openai_compat::ai_cancel_openai_compat,
+            commands::ai_usage::ai_usage_read_file,
+            commands::ai_usage::ai_usage_claude,
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application")

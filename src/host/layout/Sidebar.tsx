@@ -5,6 +5,7 @@ import { SidebarCategoryCollapsed } from "./SidebarCategoryCollapsed";
 import { SidebarLayouts } from "./SidebarLayouts";
 import { SidebarLayoutsCollapsed } from "./SidebarLayoutsCollapsed";
 import { SidebarFooter } from "./SidebarFooter";
+import { AiUsageMeter } from "./AiUsageMeter";
 import { MaskIcon } from "../../components/MaskIcon/MaskIcon";
 import { getCategoryIcon } from "./categoryIcons";
 import { countLeaves, findLeaf } from "../state/paneTree";
@@ -109,7 +110,10 @@ export function Sidebar() {
           )}
         </button>
       ) : (
-        <SidebarFooter />
+        <>
+          <AiUsageMeter />
+          <SidebarFooter />
+        </>
       )}
     </nav>
   );

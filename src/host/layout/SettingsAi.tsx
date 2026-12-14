@@ -301,6 +301,52 @@ function ApiPanel({ def }: { def: AiProviderDef }) {
   );
 }
 
+const USAGE_EXAMPLE = `{ "limit": 1000, "current": 370, "resetsAt": "2026-12-17T22:00:00-06:00", "label": "AI" }`;
+
+function UsageMeterSettings() {
+  const palette = useAppStore((s) => s.palette);
+  const enabled = useAppStore((s) => s.aiUsageMeterEnabled);
+  const filePath = useAppStore((s) => s.aiUsageFilePath);
+  const setEnabled = useAppStore((s) => s.setAiUsageMeterEnabled);
+  const setFilePath = useAppStore((s) => s.setAiUsageFilePath);
+
+  return (
+    <div style={{ marginTop: 16 }}>
+      <h3 style={{ fontSize: 13, color: palette.text }}>Usage Meter</h3>
+      <p style={{ fontSize: 12, color: palette.textMuted, marginTop: -4 }}>
+        Show remaining AI quota above Settings in the sidebar. Claude CLI reads its 5-hour, 7-day and Fable windows
+        from your Claude Code sign-in (Windows and Linux, read-only). Other providers need a usage file.
+      </p>
+      <button
+        onClick={() => setEnabled(!enabled)}
+        aria-pressed={enabled}
+        style={buttonStyle(palette, false, enabled)}
+      >
+        {enabled ? "Usage Meter On" : "Usage Meter Off"}
+      </button>
+      <div style={{ fontSize: 12, color: palette.textMuted, margin: "12px 0 4px" }}>Usage File (Optional)</div>
+      <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+        <input
+          aria-label="Usage File"
+          defaultValue={filePath}
+          key={`usage-${filePath}`}
+          onBlur={(e) => setFilePath(e.target.value.trim())}
+          placeholder="C:\path\to\usage.json"
+          style={inputStyle(palette)}
+        />
+        <button onClick={() => setFilePath("")} disabled={!filePath} style={buttonStyle(palette, !filePath)}>
+          Clear
+        </button>
+      </div>
+      <p style={{ fontSize: 11, color: palette.textMuted }}>
+        Absolute path to a JSON file written by your own script; it overrides the built-in source and is re-read every
+        30 seconds. <code>current</code> is the amount used. Use <code>rows</code> for several bars.
+      </p>
+      <pre style={{ fontSize: 11, color: palette.textMuted, whiteSpace: "pre-wrap" }}>{USAGE_EXAMPLE}</pre>
+    </div>
+  );
+}
+
 export function SettingsAi() {
   const palette = useAppStore((s) => s.palette);
   const aiProvider = useAppStore((s) => s.aiProvider);
@@ -348,6 +394,7 @@ export function SettingsAi() {
 
       {mode === "cli" ? <CliPanel def={def} /> : <ApiPanel def={def} />}
       <TierTable def={def} mode={mode} />
+      <UsageMeterSettings />
 
       <p
         style={{

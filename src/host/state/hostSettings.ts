@@ -39,6 +39,11 @@ export interface HostSettings {
   /** User overrides of what Low/Medium/High mean per provider id (non-secret).
    * Missing fields fall back to the built-in tier in aiProviders.ts. */
   aiTiers: AiTierOverrides;
+  /** Show the AI usage meter above the sidebar footer. */
+  aiUsageMeterEnabled: boolean;
+  /** Absolute path of a JSON usage file (written by an external script) that
+   * overrides the built-in source. Empty = none. Non-secret. */
+  aiUsageFilePath: string;
   /** Plugin ids in sidebar display order (within their resolved category) -
    * see appStore.ts's movePlugin. Ids missing from this list (new plugins)
    * sort after everything listed here. */

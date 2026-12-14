@@ -1,5 +1,6 @@
 pub mod ai_anthropic;
 pub mod ai_openai_compat;
+pub mod ai_usage;
 pub mod category_icons;
 pub mod fs;
 pub mod icon_util;
