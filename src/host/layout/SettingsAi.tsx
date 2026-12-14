@@ -340,7 +340,9 @@ function UsageMeterSettings() {
       </div>
       <p style={{ fontSize: 11, color: palette.textMuted }}>
         Absolute path to a JSON file written by your own script; it overrides the built-in source and is re-read every
-        30 seconds. <code>current</code> is the amount used. Use <code>rows</code> for several bars.
+        30 seconds. <code>current</code> is the amount used. For several limits against one value (soft and hard), use{" "}
+        <code>{`{ "current": 400, "limits": [{ "label": "Soft", "limit": 500 }, { "label": "Hard", "limit": 1000 }] }`}</code>
+        ; use <code>rows</code> for fully independent bars.
       </p>
       <pre style={{ fontSize: 11, color: palette.textMuted, whiteSpace: "pre-wrap" }}>{USAGE_EXAMPLE}</pre>
     </div>

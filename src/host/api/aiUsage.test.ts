@@ -12,6 +12,12 @@ describe("parseOverride", () => {
     const rows = parseOverride(JSON.stringify({ rows: [{ label: "A", limit: 10, current: 5, resetsAt: "x" }] }));
     expect(rows[0]).toEqual({ label: "A", pctUsed: 50, resetsAt: "x" });
   });
+  it("applies one current to several limits (soft/hard)", () => {
+    const rows = parseOverride(
+      JSON.stringify({ current: 400, limits: [{ label: "Soft", limit: 500 }, { label: "Hard", limit: 1000 }] }),
+    );
+    expect(rows.map((r) => [r.label, r.pctUsed])).toEqual([["Soft", 80], ["Hard", 40]]);
+  });
   it("rejects bad limits", () => {
     expect(() => parseOverride(JSON.stringify({ limit: 0, current: 1 }))).toThrow();
     expect(() => parseOverride("nope")).toThrow();

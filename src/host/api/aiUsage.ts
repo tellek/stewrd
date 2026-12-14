@@ -34,10 +34,16 @@ function toRow(v: unknown, fallbackLabel: string): UsageRow {
   };
 }
 
-/** Override file: `{ limit, current, resetsAt?, label? }` (current = used), or
- * `{ rows: [{ label, limit, current, resetsAt? }] }` for several stacked bars. */
+/** Override file: `{ limit, current, resetsAt?, label? }` (current = used);
+ * `{ current, limits: [{ label, limit, resetsAt? }] }` for several limits (e.g.
+ * soft/hard) against one usage value; or
+ * `{ rows: [{ label, limit, current, resetsAt? }] }` for fully independent bars. */
 export function parseOverride(text: string): UsageRow[] {
   const v = JSON.parse(text) as Record<string, unknown>;
+  if (Array.isArray(v.limits)) {
+    if (v.limits.length === 0) throw new Error("usage file limits is empty");
+    return v.limits.map((l, i) => toRow({ current: v.current, resetsAt: v.resetsAt, ...l }, `Limit ${i + 1}`));
+  }
   if (Array.isArray(v.rows)) {
     if (v.rows.length === 0) throw new Error("usage file rows is empty");
     return v.rows.map((r) => toRow(r, "AI"));
