@@ -20,10 +20,10 @@ beforeEach(() => {
 });
 
 describe("AiUsageRow", () => {
-  it("shows remaining percent with a fill to that width", () => {
+  it("shows used percent with a fill to that width", () => {
     render(<AiUsageRow row={{ label: "AI", pctUsed: 37 }} />);
-    expect(screen.getByText("AI 63%:")).toBeTruthy();
-    expect(screen.getByTestId("usage-fill").style.width).toBe("63%");
+    expect(screen.getByText("AI 37%:")).toBeTruthy();
+    expect(screen.getByTestId("usage-fill").style.width).toBe("37%");
   });
 });
 
@@ -42,9 +42,9 @@ describe("AiUsageMeter", () => {
       { label: "Fable", pctUsed: 59 },
     ]);
     render(<AiUsageMeter />);
-    await waitFor(() => expect(screen.getByText("Fable 41%:")).toBeTruthy());
-    expect(screen.getByText("5h 80%:")).toBeTruthy();
-    expect(screen.getByText("7d 63%:")).toBeTruthy();
+    await waitFor(() => expect(screen.getByText("Fable 59%:")).toBeTruthy());
+    expect(screen.getByText("5h 20%:")).toBeTruthy();
+    expect(screen.getByText("7d 37%:")).toBeTruthy();
   });
 
   it("shows AI -- when claude is unavailable", async () => {
@@ -57,6 +57,6 @@ describe("AiUsageMeter", () => {
     useAppStore.setState({ aiUsageFilePath: "C:\\u.json", aiProvider: "openai-api" });
     invoke.mockResolvedValue(JSON.stringify({ limit: 100, current: 10 }));
     render(<AiUsageMeter />);
-    await waitFor(() => expect(screen.getByText("AI 90%:")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("AI 10%:")).toBeTruthy());
   });
 });

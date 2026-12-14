@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import type { AiProvider } from "../state/hostSettings";
 
-/** One meter row. `pctUsed` is 0-100; the meter shows the remaining percent. */
+/** One meter row. `pctUsed` is 0-100; the meter shows the used percent. */
 export interface UsageRow {
   label: string;
   pctUsed: number;
@@ -18,7 +18,7 @@ export interface UsageState {
 
 export const POLL_MS = 30_000;
 
-export const remainingPct = (pctUsed: number): number => Math.round(Math.min(100, Math.max(0, 100 - pctUsed)));
+export const usedPct = (pctUsed: number): number => Math.round(Math.min(100, Math.max(0, pctUsed)));
 
 function toRow(v: unknown, fallbackLabel: string): UsageRow {
   const o = (v ?? {}) as Record<string, unknown>;

@@ -1,5 +1,5 @@
 import { useAppStore } from "../state/appStore";
-import { remainingPct, useAiUsage, type UsageRow } from "../api/aiUsage";
+import { usedPct, useAiUsage, type UsageRow } from "../api/aiUsage";
 
 const BAR_HEIGHT = 4;
 
@@ -11,21 +11,21 @@ function resetTitle(row: UsageRow): string {
 
 export function AiUsageRow({ row, stale = false }: { row: UsageRow; stale?: boolean }) {
   const palette = useAppStore((s) => s.palette);
-  const remaining = remainingPct(row.pctUsed);
-  const fill = remaining < 10 ? palette.status.error : remaining < 25 ? palette.status.warning : palette.accent;
+  const used = usedPct(row.pctUsed);
+  const fill = used > 90 ? palette.status.error : used > 75 ? palette.status.warning : palette.accent;
 
   return (
     <div
       title={resetTitle(row)}
-      style={{ display: "flex", alignItems: "center", gap: 6, height: 16, fontSize: 11, color: palette.textMuted }}
+      style={{ display: "flex", alignItems: "center", gap: "1ch", height: 16, fontSize: 11, color: palette.textMuted }}
     >
-      <span style={{ minWidth: 64, whiteSpace: "nowrap" }}>
-        {row.label} {remaining}%{stale ? "*" : ""}:
+      <span style={{ whiteSpace: "nowrap" }}>
+        {row.label} {used}%{stale ? "*" : ""}:
       </span>
       <div
         role="meter"
-        aria-label={`${row.label} remaining`}
-        aria-valuenow={remaining}
+        aria-label={`${row.label} used`}
+        aria-valuenow={used}
         aria-valuemin={0}
         aria-valuemax={100}
         style={{ position: "relative", flex: 1, height: BAR_HEIGHT }}
@@ -35,14 +35,14 @@ export function AiUsageRow({ row, stale = false }: { row: UsageRow; stale?: bool
         />
         <div
           data-testid="usage-fill"
-          style={{ position: "absolute", left: 0, top: 0, height: BAR_HEIGHT, width: `${remaining}%`, background: fill }}
+          style={{ position: "absolute", left: 0, top: 0, height: BAR_HEIGHT, width: `${used}%`, background: fill }}
         />
       </div>
     </div>
   );
 }
 
-/** Sidebar usage meter: one row per window ("5h 80%:" + thick-to-percent,
+/** Sidebar usage meter: one row per window ("5h 80%:" used + thick-to-percent,
  * thin-to-100% bar). Rendered only when enabled in Settings > AI. */
 export function AiUsageMeter() {
   const palette = useAppStore((s) => s.palette);

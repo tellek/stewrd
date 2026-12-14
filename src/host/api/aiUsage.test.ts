@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loadUsage, nextWeeklyReset, parseOverride, remainingPct, withResetFallback, type UsageRow } from "./aiUsage";
+import { loadUsage, nextWeeklyReset, parseOverride, usedPct, withResetFallback, type UsageRow } from "./aiUsage";
 
 const good = JSON.stringify({ limit: 200, current: 50 });
 const claudeRows: UsageRow[] = [{ label: "5h", pctUsed: 20 }, { label: "7d", pctUsed: 60 }];
@@ -24,11 +24,11 @@ describe("parseOverride", () => {
   });
 });
 
-describe("remainingPct", () => {
-  it("is the clamped remainder", () => {
-    expect(remainingPct(37)).toBe(63);
-    expect(remainingPct(140)).toBe(0);
-    expect(remainingPct(-5)).toBe(100);
+describe("usedPct", () => {
+  it("is the clamped rounded percent", () => {
+    expect(usedPct(36.6)).toBe(37);
+    expect(usedPct(140)).toBe(100);
+    expect(usedPct(-5)).toBe(0);
   });
 });
 
