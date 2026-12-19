@@ -8,6 +8,8 @@ import { defaultPalette } from "../../shared/palette";
 import { getName } from "@tauri-apps/api/app";
 
 vi.mock("@tauri-apps/api/app", () => ({ getName: vi.fn() }));
+const mockAuto = vi.hoisted(() => ({ enable: vi.fn().mockResolvedValue(undefined), disable: vi.fn().mockResolvedValue(undefined), isEnabled: vi.fn().mockResolvedValue(false) }));
+vi.mock("@tauri-apps/plugin-autostart", () => mockAuto);
 
 const mockExec = vi.fn();
 vi.mock("../api/shell", () => ({ createShellApi: () => ({ exec: mockExec }) }));
@@ -86,5 +88,16 @@ describe("SettingsGeneral", () => {
     await user.click(screen.getByText("Error or worse"));
 
     expect(setTaskbarBadgeThreshold).toHaveBeenCalledWith("error");
+  });
+});
+
+describe("SettingsGeneral launch at startup", () => {
+  it("enables autostart when the checkbox is ticked", async () => {
+    resetStore();
+    vi.mocked(getName).mockResolvedValue("stewrd");
+    const user = userEvent.setup();
+    render(<SettingsGeneral />);
+    await user.click(screen.getByRole("checkbox"));
+    expect(mockAuto.enable).toHaveBeenCalled();
   });
 });

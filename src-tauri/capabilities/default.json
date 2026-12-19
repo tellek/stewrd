@@ -7,6 +7,9 @@
     "core:default",
     "opener:default",
     "window-state:default",
+    "autostart:allow-enable",
+    "autostart:allow-disable",
+    "autostart:allow-is-enabled",
     "core:window:allow-set-overlay-icon"
   ]
 }

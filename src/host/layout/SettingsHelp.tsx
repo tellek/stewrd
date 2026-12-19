@@ -24,6 +24,12 @@ const SECTIONS: { title: string; items: string[] }[] = [
     ],
   },
   {
+    title: "Launch At Startup",
+    items: [
+      "Settings > General > Launch At Startup starts Stewrd when you sign in to Windows, so background tools keep running.",
+    ],
+  },
+  {
     title: "Zooming Tools",
     items: [
       "Hold Ctrl and scroll the mouse wheel over a pane to zoom that tool in or out.",

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getName } from "@tauri-apps/api/app";
 import { openUrl } from "@tauri-apps/plugin-opener";
+import { enable, disable, isEnabled } from "@tauri-apps/plugin-autostart";
 import { useAppStore } from "../state/appStore";
 import type { TaskbarBadgeThreshold } from "../state/hostSettings";
 import { createShellApi } from "../api/shell";
@@ -22,6 +23,23 @@ export function SettingsGeneral() {
   const [error, setError] = useState<string | null>(null);
   const [starState, setStarState] = useState<"idle" | "starring" | "starred" | "error">("idle");
   const [starError, setStarError] = useState("");
+  const [autostart, setAutostart] = useState(false);
+  const [autostartError, setAutostartError] = useState<string | null>(null);
+
+  useEffect(() => {
+    isEnabled().then(setAutostart).catch(() => {});
+  }, []);
+
+  const toggleAutostart = async () => {
+    try {
+      if (autostart) await disable();
+      else await enable();
+      setAutostart(!autostart);
+      setAutostartError(null);
+    } catch (err) {
+      setAutostartError(err instanceof Error ? err.message : String(err));
+    }
+  };
 
   useEffect(() => {
     getName()
@@ -79,6 +97,13 @@ export function SettingsGeneral() {
 
       {name && <p style={{ color: palette.textMuted }}>{name}</p>}
       {error && <p style={{ color: palette.status.error }}>Couldn't read app info: {error}</p>}
+
+      <h3 style={{ fontSize: 13, color: palette.text }}>Launch At Startup</h3>
+      <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: palette.textMuted, marginBottom: 12 }}>
+        <input type="checkbox" checked={autostart} onChange={toggleAutostart} />
+        Start Stewrd when I sign in to Windows
+      </label>
+      {autostartError && <p style={{ color: palette.status.error }}>Couldn't change startup setting: {autostartError}</p>}
 
       <h3 style={{ fontSize: 13, color: palette.text }}>Taskbar status badge</h3>
       <p style={{ fontSize: 12, color: palette.textMuted, marginTop: -4 }}>
